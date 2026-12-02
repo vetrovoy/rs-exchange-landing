@@ -15,7 +15,7 @@ STATE = Path('/var/lib/exchange-publisher')
 SITE = Path('/srv/exchange-public')
 REPO = STATE / 'repo.git'
 URL = 'https://github.com/vetrovoy/rs-exchange-landing.git'
-PAGES = ('index.html', 'steps.html', 'exchange.html')
+PAGES = ('index.html', 'steps.html', 'exchange.html', 'india.html')
 
 
 def git(*args):
@@ -95,8 +95,8 @@ def main():
     switch(target)
     try:
         if previous:
-            expected = (release / 'index.html').read_bytes()
-            for route in ('exchange', 'ex', 'ch', 'rub', 'vnd'):
+            for route in ('exchange', 'ex', 'ch', 'rub', 'vnd', 'india'):
+                expected = (release / ('india.html' if route == 'india' else 'index.html')).read_bytes()
                 with urlopen(f'https://vietnamlive.ru/{route}/?deploy={revision}', timeout=15) as response:
                     if response.read() != expected:
                         raise ValueError('Public page does not match release: ' + route)
